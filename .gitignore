@@ -1,0 +1,104 @@
+# vicarage-audit .gitignore
+# started this around 1am, Marco kept adding xlsx files to staging, nunca más
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+*.egg
+pip-wheel-metadata/
+
+# Virtual environments -- please just use venv/, don't get creative
+venv/
+.venv/
+env/
+ENV/
+.env/
+virtualenv/
+
+# Secrets and config -- Fatima literally committed the prod DB string last Tuesday
+.env
+.env.local
+.env.production
+.env.staging
+secrets.py
+config_local.py
+local_settings.py
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+service_account*.json
+# diocese API tokens -- these should NEVER be in the repo, Tomas
+diocese_api*.json
+church_of_england_creds*
+ccli_tokens*
+
+# Excel -- THIS IS THE WHOLE REASON WE BUILT THIS TOOL
+# Marco I swear to god
+*.xlsx
+*.xls
+*.xlsm
+*.xlsb
+*.xltx
+*.xlt
+# also these weird ones from 2007 era diocese offices still running XP
+*.xlw
+*.xlam
+*.xla
+
+# databases
+*.db
+*.sqlite
+*.sqlite3
+*.sql.gz
+local_data/
+# raw asset exports from the diocese portal (some of these are 800MB, не надо)
+exports/
+raw_imports/
+Diocese_*.csv
+
+# IDE and editor garbage
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+*.sublime-project
+*.sublime-workspace
+
+# Test artifacts
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+nosetests.xml
+coverage.xml
+*.cover
+
+# Logs -- there's a rogue logging config somewhere writing 2GB files, see #441
+*.log
+logs/
+audit_run_*.txt
+
+# Node (for the frontend dashboard nobody asked for but Dmitri built anyway)
+node_modules/
+.npm
+*.tgz
+.cache/
+
+# Compiled / misc
+*.so
+*.dylib
+*.dll
+*.class
+*.mo
+*.pot
